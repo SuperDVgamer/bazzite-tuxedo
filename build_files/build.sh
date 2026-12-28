@@ -29,8 +29,8 @@ dnf5 install -y "kernel-devel-${KVER}" akmods
 dnf5 download tuxedo-drivers akmod-tuxedo-drivers
 rpm -ivh --nodeps --noscripts --nosignature tuxedo-drivers-*.rpm akmod-tuxedo-drivers-*.rpm
 rm -f tuxedo-drivers-*.rpm akmod-tuxedo-drivers-*.rpm
-akmods --force --kernels "${KVER}"
-|| (cat /var/cache/akmods/tuxedo-drivers/*.failed.log && exit 1)
+akmods --force --kernels "${KVER}" || { cat /var/cache/akmods/tuxedo-drivers/*.failed.log; exit 1; }
+
 
 # 5. DANACH TUXEDO Control Center installieren (Abhängigkeit ist jetzt erfüllt!)
 dnf5 install -y tuxedo-control-center
