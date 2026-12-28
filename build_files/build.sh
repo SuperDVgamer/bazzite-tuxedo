@@ -25,3 +25,19 @@ dnf5 install -y tmux
 #### Example for enabling a System Unit File
 
 systemctl enable podman.socket
+
+# TUXEDO Repository hinzufügen
+cat << 'EOF' > /etc/yum.repos.d/tuxedo.repo
+[tuxedo]
+name=TUXEDO Computers
+baseurl=https://tuxedocomputers.com
+enabled=1
+gpgcheck=1
+gpgkey=https://tuxedocomputers.com
+EOF
+
+# TUXEDO Treiber & Control Center installieren
+dnf5 install -y tuxedo-drivers tuxedo-control-center
+
+# TUXEDO Dienst aktivieren
+systemctl enable tccd.service
