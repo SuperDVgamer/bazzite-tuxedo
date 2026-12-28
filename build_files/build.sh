@@ -39,5 +39,13 @@ EOF
 # TUXEDO Treiber & Control Center installieren
 dnf5 install -y tuxedo-drivers tuxedo-control-center
 
+# CodeMeter Runtime (64-Bit RPM) herunterladen und installieren
+curl -Lo /tmp/codemeter.rpm "https://www.wibu.com/support/user/user-software/file/download/18676.html?tx_wibudownloads_downloadlist%5BdirectDownload%5D=directDownload&tx_wibudownloads_downloadlist%5BuseAwsS3%5D=0&cHash=8dba7ab094dec6267346f04fce2a2bcd"
+dnf5 install -y /tmp/codemeter.rpm
+rm -f /tmp/codemeter.rpm
+
+# CodeMeter Hintergrunddienst aktivieren
+systemctl enable codemeter.service
+
 # TUXEDO Dienst aktivieren
 systemctl enable tccd.service
