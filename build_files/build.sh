@@ -8,7 +8,7 @@ mkdir -p /var/opt
 ln -s /var/opt /opt
 
 # 2. TUXEDO-Schlüssel importieren und Repo anlegen
-TUX_BASE="https://tuxedocomputers.com"
+TUX_BASE="https://rpm.tuxedocomputers.com/fedora/45"
 rpm --import "${TUX_BASE}/0x54840598.pub.asc"
 cat << EOF > /etc/yum.repos.d/tuxedo.repo
 [tuxedo]
@@ -20,12 +20,15 @@ gpgkey=${TUX_BASE}/0x54840598.pub.asc
 excludepkgs=tuxedo-drivers
 EOF
 
-# 3. Kernelmodul (akmod) & Control Center installieren
+# 3. Kernel-Header & TUXEDO Control Center installieren
 dnf5 -y copr enable darrencocco/tuxedo-drivers-kmod
 KVER=$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel-core | head -n 1)
-dnf5 install -y "kernel-devel-${KVER}" akmods akmod-tuxedo-drivers tuxedo-control-center
+dnf5 install -y "kernel-devel-${KVER}" akmods tuxedo-control-center
 
-# 4. Kernelmodul sauber als Nutzer 'akmods' bauen
+# 4. akmod-tuxedo-drivers ohne fehlerhaftes %post-Skript installieren & Kernelmodul bauen
+dnf5 download akmod-tuxedo-drivers
+rpm -ivh --noscripts akmod-tuxedo-drivers-*.rpm
+rm -f akmod-tuxedo-drivers-*.rpm
 akmods --force --kernels "${KVER}"
 systemctl enable tccd.service
 
