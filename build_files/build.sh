@@ -17,11 +17,11 @@ gpgkey=${TUX_BASE}/0x54840598.pub.asc
 excludepkgs=tuxedo-drivers
 EOF
 
-# 2. Passende Kernel-Header für den Bazzite-Kernel & akmods installieren
+# 2. Akmods installieren (Bazzite bringt kernel-devel bereits mit)
 dnf5 -y copr enable darrencocco/tuxedo-drivers-kmod
 KVER=$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel-core | head -n 1)
-dnf5 install -y /var/tmp/kernel-rpms/kernel-devel-*.rpm akmods
-rm -rf /var/tmp/kernel-rpms
+dnf5 install -y akmods gcc make
+
 
 # 3. Treiber-Pakete installieren & Kernelmodul bauen
 dnf5 download tuxedo-drivers akmod-tuxedo-drivers
