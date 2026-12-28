@@ -27,7 +27,7 @@ dnf5 install -y "kernel-devel-${KVER}" akmods
 
 # 4. ZUERST Treiber-Pakete ohne fehlerhaftes %post-Skript installieren & Kernelmodul bauen
 dnf5 download tuxedo-drivers akmod-tuxedo-drivers
-rpm -ivh --nodeps --noscripts tuxedo-drivers-*.rpm akmod-tuxedo-drivers-*.rpm
+rpm -ivh --nodeps --noscripts --nosignature tuxedo-drivers-*.rpm akmod-tuxedo-drivers-*.rpm
 rm -f tuxedo-drivers-*.rpm akmod-tuxedo-drivers-*.rpm
 akmods --force --kernels "${KVER}"
 
