@@ -20,17 +20,19 @@ gpgkey=${TUX_BASE}/0x54840598.pub.asc
 excludepkgs=tuxedo-drivers
 EOF
 
-# 3. Kernel-Header & TUXEDO Control Center installieren
+# 3. Kernel-Header & TUXEDO Control Center (ohne Treiber-Abhängigkeit) installieren
 dnf5 -y copr enable darrencocco/tuxedo-drivers-kmod
 KVER=$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel-core | head -n 1)
-dnf5 install -y "kernel-devel-${KVER}" akmods tuxedo-control-center
+dnf5 install -y "kernel-devel-${KVER}" akmods
+dnf5 install -y --setopt=install_weak_deps=False --exclude=akmod-tuxedo-drivers --exclude=tuxedo-drivers tuxedo-control-center
 
-# 4. akmod-tuxedo-drivers ohne fehlerhaftes %post-Skript installieren & Kernelmodul bauen
-dnf5 download akmod-tuxedo-drivers
-rpm -ivh --noscripts akmod-tuxedo-drivers-*.rpm
-rm -f akmod-tuxedo-drivers-*.rpm
+# 4. Treiber-Pakete ohne fehlerhaftes %post-Skript installieren & Kernelmodul bauen
+dnf5 download tuxedo-drivers akmod-tuxedo-drivers
+rpm -ivh --nodeps --noscripts tuxedo-drivers-*.rpm akmod-tuxedo-drivers-*.rpm
+rm -f tuxedo-drivers-*.rpm akmod-tuxedo-drivers-*.rpm
 akmods --force --kernels "${KVER}"
 systemctl enable tccd.service
+
 
 # 5. Optional: CodeMeter-Paket einbinden
 if [ -f /ctx/rpms/codemeter.rpm ]; then
