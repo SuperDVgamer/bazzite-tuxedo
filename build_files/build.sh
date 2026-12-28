@@ -29,7 +29,7 @@ rpm -ivh --nodeps --noscripts --nosignature tuxedo-drivers-*.rpm akmod-tuxedo-dr
 rm -f tuxedo-drivers-*.rpm akmod-tuxedo-drivers-*.rpm
 # Kernelmodul direkt ohne PAM-runuser als Nutzer 'akmods' bauen & installieren
 chown -R akmods:akmods /var/cache/akmods
-su -s /bin/bash akmods -c "akmodsbuild --kernels ${KVER} --outputdir /var/cache/akmods/tuxedo-drivers /usr/src/akmods/tuxedo-drivers-kmod.latest"
+setpriv --reuid=akmods --regid=akmods --init-groups akmodsbuild --kernels "${KVER}" --outputdir /var/cache/akmods/tuxedo-drivers /usr/src/akmods/tuxedo-drivers-kmod.latest
 dnf5 install -y /var/cache/akmods/tuxedo-drivers/kmod-tuxedo-drivers-*.rpm
 
 
