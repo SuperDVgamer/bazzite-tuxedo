@@ -3,7 +3,7 @@ set -ouex pipefail
 cp -avf "/ctx/system_files"/. /
 
 # TUXEDO-Schlüssel importieren und Repo anlegen
-TUX_BASE="https://rpm.tuxedocomputers.com/fedora/43"
+TUX_BASE="https://rpm.tuxedocomputers.com/fedora/45"
 rpm --import "${TUX_BASE}/0x54840598.pub.asc"
 cat << EOF > /etc/yum.repos.d/tuxedo.repo
 [tuxedo]
