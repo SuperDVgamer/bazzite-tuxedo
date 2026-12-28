@@ -27,11 +27,10 @@ dnf5 install -y akmods gcc make
 dnf5 download tuxedo-drivers akmod-tuxedo-drivers
 rpm -ivh --nodeps --noscripts --nosignature tuxedo-drivers-*.rpm akmod-tuxedo-drivers-*.rpm
 rm -f tuxedo-drivers-*.rpm akmod-tuxedo-drivers-*.rpm
-akmods --force --kernels "${KVER}"
-if ls /var/cache/akmods/tuxedo-drivers/*.failed.log 1> /dev/null 2>&1; then
-    cat /var/cache/akmods/tuxedo-drivers/*.failed.log
-    exit 1
-fi
+# Kernelmodul direkt ohne PAM-runuser als Nutzer 'akmods' bauen & installieren
+chown -R akmods:akmods /var/cache/akmods
+su -s /bin/bash akmods -c "akmodsbuild --kernels ${KVER} --outputdir /var/cache/akmods/tuxedo-drivers /usr/src/akmods/tuxedo-drivers-kmod.latest"
+dnf5 install -y /var/cache/akmods/tuxedo-drivers/kmod-tuxedo-drivers-*.rpm
 
 
 
