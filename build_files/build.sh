@@ -27,7 +27,12 @@ dnf5 install -y akmods gcc make
 dnf5 download tuxedo-drivers akmod-tuxedo-drivers
 rpm -ivh --nodeps --noscripts --nosignature tuxedo-drivers-*.rpm akmod-tuxedo-drivers-*.rpm
 rm -f tuxedo-drivers-*.rpm akmod-tuxedo-drivers-*.rpm
-akmods --force --kernels "${KVER}" || { cat /var/cache/akmods/tuxedo-drivers/*.failed.log; exit 1; }
+akmods --force --kernels "${KVER}"
+if ls /var/cache/akmods/tuxedo-drivers/*.failed.log 1> /dev/null 2>&1; then
+    cat /var/cache/akmods/tuxedo-drivers/*.failed.log
+    exit 1
+fi
+
 
 
 # 4. DANACH TUXEDO Control Center installieren (Abhängigkeit ist jetzt erfüllt!)
