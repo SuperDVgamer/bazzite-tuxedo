@@ -5,7 +5,8 @@ COPY system_files /system_files
 
 # Base Image
 FROM ghcr.io/ublue-os/bazzite-nvidia:stable
-COPY --from=ghcr.io/ublue-os/bazzite-kernel:stable /rpms /tmp/kernel-rpms
+COPY --from=ghcr.io/ublue-os/bazzite-kernel:stable /rpms /var/tmp/kernel-rpms
+
 
 ### [IM]MUTABLE /opt
 RUN rm -rf /opt && mkdir /opt
